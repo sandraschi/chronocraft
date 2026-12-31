@@ -779,13 +779,18 @@ impl ChronoCraftApp {
                 Stroke::new(2.0, cyan),
                 egui::StrokeKind::Outside,
             );
-            painter.text(
-                center,
-                egui::Align2::CENTER_CENTER,
+            // Long formulas wrap inside the box; what still does not fit ends in "...".
+            let mut job = egui::text::LayoutJob::simple(
                 format!("{}\n{}", f.label, f.rate_expr),
                 egui::FontId::monospace(10.0),
                 txt_col,
+                node_rect.width() - 8.0,
             );
+            job.wrap.max_rows = 3;
+            job.halign = egui::Align::Center;
+            let galley = painter.layout_job(job);
+            let top = Pos2::new(center.x, center.y - galley.size().y / 2.0);
+            painter.galley(top, galley, txt_col);
         }
     }
 
