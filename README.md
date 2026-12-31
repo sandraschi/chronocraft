@@ -19,6 +19,10 @@ workbenches in one unified workspace:
 5. **Assistant Chat** -- local-first chat over the automation interface.
 6. **Help (F1)** -- 6-tab interactive documentation.
 
+## Download
+
+Windows x64, from the [releases page](https://github.com/sandraschi/chronocraft/releases): `chronocraft-<version>-setup.exe` installs for your user account and needs no admin rights. The plain programs, the Claude Desktop extension and the checksums are there too. The files are not code-signed, so Windows SmartScreen may warn: choose More info, then Run anyway.
+
 ## Feature Matrix
 
 | Capability | Status | Crate / Module |
